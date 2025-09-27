@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { TrendingUp, DollarSign, Users, MapPin } from "lucide-react";
+import { TrendingUp, DollarSign, Users, MapPin, AlertTriangle } from "lucide-react";
 import { AggregateDataChart } from "./AggregateDataChart";
 import { EquityAnalysisChart } from "./EquityAnalysisChart";
 
@@ -34,66 +34,105 @@ const mockData = {
 export default function PolicymakerDashboard() {
   return (
     <div className="p-6 space-y-6">
-      {/* Key Metrics Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      {/* Priority Section: School Absences and Critical Alerts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Schools</CardTitle>
-            <MapPin className="h-4 w-4 text-muted-foreground" />
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-destructive">
+              <AlertTriangle className="h-5 w-5" />
+              Critical Air Quality Alerts
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold" data-testid="total-schools">
-              {mockData.districtOverview.totalSchools}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-3xl font-bold text-destructive" data-testid="critical-alerts">
+                  {mockData.districtOverview.criticalAlerts}
+                </span>
+                <Badge variant="destructive">This Month</Badge>
+              </div>
+              <div className="space-y-3">
+                <div className="p-3 bg-destructive/10 rounded-lg">
+                  <p className="text-sm font-medium">Roosevelt High School</p>
+                  <p className="text-xs text-muted-foreground">AQI exceeded 150 for 3 consecutive days</p>
+                </div>
+                <div className="p-3 bg-destructive/10 rounded-lg">
+                  <p className="text-sm font-medium">Lincoln Elementary</p>
+                  <p className="text-xs text-muted-foreground">PM2.5 levels 200% above safe threshold</p>
+                </div>
+                <div className="p-3 bg-destructive/10 rounded-lg">
+                  <p className="text-sm font-medium">Washington Middle</p>
+                  <p className="text-xs text-muted-foreground">Bus idling violations increased 40%</p>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Across the district
-            </p>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Students Affected</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              Air Quality Related School Absences
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold" data-testid="students-affected">
-              {mockData.districtOverview.studentsAffected.toLocaleString()}
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center">
+                  <p className="text-3xl font-bold text-destructive">1,247</p>
+                  <p className="text-sm text-muted-foreground">This Month</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-3xl font-bold text-chart-3">+18%</p>
+                  <p className="text-sm text-muted-foreground">vs Last Month</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm">Respiratory-related absences</span>
+                  <span className="font-bold">892</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm">Asthma-related absences</span>
+                  <span className="font-bold">355</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm">Students affected by poor AQI</span>
+                  <span className="font-bold text-destructive">{mockData.districtOverview.studentsAffected.toLocaleString()}</span>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground">
-              By poor air quality
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">District Average AQI</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold" data-testid="average-aqi">
-              {mockData.districtOverview.averageAQI}
-            </div>
-            <Badge variant="secondary">Moderate</Badge>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Critical Alerts</CardTitle>
-            <TrendingUp className="h-4 w-4 text-destructive" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-destructive" data-testid="critical-alerts">
-              {mockData.districtOverview.criticalAlerts}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              This month
-            </p>
           </CardContent>
         </Card>
       </div>
+
+      {/* District Overview */}
+      <Card>
+        <CardHeader>
+          <CardTitle>District-Wide Overview</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <p className="text-2xl font-bold" data-testid="total-schools">{mockData.districtOverview.totalSchools}</p>
+              <p className="text-sm text-muted-foreground">Total Schools</p>
+            </div>
+            <div className="text-center">
+              <p className="text-2xl font-bold" data-testid="average-aqi">{mockData.districtOverview.averageAQI}</p>
+              <p className="text-sm text-muted-foreground">Average AQI</p>
+            </div>
+            <div className="text-center">
+              <p className="text-2xl font-bold text-chart-2">$2.4M</p>
+              <p className="text-sm text-muted-foreground">Investment Required</p>
+            </div>
+            <div className="text-center">
+              <p className="text-2xl font-bold text-chart-2">2.7 yrs</p>
+              <p className="text-sm text-muted-foreground">Payback Period</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Health Impact Models */}
       <Card>

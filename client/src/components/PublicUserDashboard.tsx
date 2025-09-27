@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Heart, MapPin, TrendingUp, Cigarette } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Heart, MapPin, TrendingUp, Cigarette, Info } from "lucide-react";
 import { HealthImpactChart } from "./HealthImpactChart";
 import { SchoolComparisonChart } from "./SchoolComparisonChart";
 
@@ -57,7 +60,38 @@ export default function PublicUserDashboard() {
                   {mockData.airQualityIndex}
                 </span>
               </div>
-              <p className="font-medium text-foreground">Air Quality Index</p>
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <p className="font-medium text-foreground">Air Quality Index</p>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" data-testid="info-aqi">
+                      <Info className="h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>What is Air Quality Index (AQI)?</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-3">
+                      <p>The Air Quality Index is a standardized way to report daily air quality. It tells you how clean or polluted your air is and what health effects might be of concern.</p>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-4 h-4 bg-chart-2 rounded"></div>
+                          <span className="text-sm">0-50: Good (Green)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-4 h-4 bg-chart-3 rounded"></div>
+                          <span className="text-sm">51-100: Moderate (Yellow)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-4 h-4 bg-destructive rounded"></div>
+                          <span className="text-sm">101+: Unhealthy (Red)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
               <Badge variant="secondary">{getAQILabel(mockData.airQualityIndex)}</Badge>
             </div>
             
@@ -65,9 +99,36 @@ export default function PublicUserDashboard() {
               <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-3">
                 <Cigarette className="w-8 h-8 text-destructive" />
               </div>
-              <p className="text-2xl font-bold text-foreground" data-testid="cigarette-equivalent">
-                {mockData.healthImpact.cigaretteEquivalent}
-              </p>
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <p className="text-2xl font-bold text-foreground" data-testid="cigarette-equivalent">
+                  {mockData.healthImpact.cigaretteEquivalent}
+                </p>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" data-testid="info-cigarette">
+                      <Info className="h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>How is the cigarette comparison calculated?</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-3">
+                      <p>This comparison helps you understand air pollution exposure in familiar terms.</p>
+                      <p>The calculation is based on:</p>
+                      <ul className="list-disc list-inside space-y-1 text-sm">
+                        <li>PM2.5 concentration in the air</li>
+                        <li>Average particulate matter from one cigarette</li>
+                        <li>Time spent at school (7 hours)</li>
+                        <li>Breathing rate for children</li>
+                      </ul>
+                      <p className="text-sm text-muted-foreground">
+                        Note: This is an approximation to help understand health impact. Actual cigarette smoking involves additional harmful chemicals.
+                      </p>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
               <p className="text-sm text-muted-foreground text-center">
                 {mockData.healthImpact.description}
               </p>
